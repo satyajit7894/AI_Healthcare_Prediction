@@ -65,7 +65,7 @@ with col5:
     )
 
 st.markdown("### Quick Launch Modules")
-q1, q2, q3, q4 = st.columns(4)
+q1, q2, q3, q4, q5 = st.columns(5)
 with q1:
     st.page_link("pages/1_Diabetes_Prediction.py", label="🩸 Diabetes Prediction", width="stretch")
 with q2:
@@ -74,6 +74,8 @@ with q3:
     st.page_link("pages/3_Kidney_Prediction.py", label="🫘 Kidney Disease Prediction", width="stretch")
 with q4:
     st.page_link("pages/4_Patient_Registration.py", label="📝 Register Patient", width="stretch")
+with q5:
+    st.page_link("pages/9_AI_Health_Assistant.py", label="🤖 AI Health Assistant", width="stretch")
 
 st.markdown("---")
 

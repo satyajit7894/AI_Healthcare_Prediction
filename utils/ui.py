@@ -9,6 +9,7 @@ from typing import Any, Dict, Optional, Tuple
 import streamlit as st
 
 from database.db import init_db, list_patients
+from utils.ai_assistant import resolve_gemini_api_key, summarize_prediction_with_ai
 from utils.prediction import MEDICAL_DISCLAIMER
 from utils.visualization import plot_local_contributions, plot_risk_gauge
 
@@ -87,6 +88,14 @@ def render_kpi_card(label: str, value: str, subtext: str = "", variant: str = ""
     )
 
 
+def safe_page_link(page: str, label: str, **kwargs: Any) -> None:
+    """Render st.page_link when multipage entrypoint is active, falling back gracefully."""
+    try:
+        st.page_link(page, label=label, **kwargs)
+    except Exception:
+        st.caption(f"Navigate to **{label}** using the left sidebar.")
+
+
 def render_disclaimer() -> None:
     """Render prominent educational-use medical disclaimer."""
     st.markdown(
@@ -128,8 +137,13 @@ def patient_selector_block(key_prefix: str) -> Tuple[str, Optional[int]]:
     return patient_id.strip(), None
 
 
-def render_prediction_output(result: Dict[str, Any], saved_ok: bool, save_msg: str) -> None:
-    """Render prediction risk card, probability gauge, feature drivers, and disclaimer."""
+def render_prediction_output(
+    result: Dict[str, Any],
+    saved_ok: bool,
+    save_msg: str,
+    inputs: Optional[Dict[str, Any]] = None,
+) -> None:
+    """Render prediction risk card, probability gauge, feature drivers, optional AI summary, and disclaimer."""
     risk = result["risk_category"]
     if risk.startswith("High"):
         badge_cls = "risk-high"
@@ -180,5 +194,36 @@ def render_prediction_output(result: Dict[str, Any], saved_ok: bool, save_msg: s
             plot_local_contributions(result["contributions"]),
             width="stretch",
         )
+
+    st.markdown("### AI Plain-Language Insights (Optional)")
+    api_key = resolve_gemini_api_key()
+    cache_key = f"ai_summary_{result['disease_key']}_{result['timestamp']}"
+
+    if api_key:
+        c_ai1, c_ai2 = st.columns([1.4, 1.0])
+        with c_ai1:
+            if st.button("✨ Generate Gemini Plain-Language Explanation", key=f"btn_{cache_key}", type="primary"):
+                with st.spinner("Generating plain-language educational summary..."):
+                    ok, ai_text, model_used = summarize_prediction_with_ai(result, inputs or {}, api_key)
+                st.session_state[cache_key] = (ok, ai_text, model_used)
+        with c_ai2:
+            safe_page_link("pages/9_AI_Health_Assistant.py", label="💬 Ask Follow-up Questions in AI Chat", width="stretch")
+
+        if cache_key in st.session_state:
+            ok, ai_text, model_used = st.session_state[cache_key]
+            if ok:
+                st.markdown(
+                    f'<div class="medical-card"><strong>Gemini Educational Insights (<code>{html.escape(model_used)}</code>):</strong></div>',
+                    unsafe_allow_html=True,
+                )
+                st.markdown(ai_text)
+            else:
+                st.error(ai_text)
+    else:
+        st.info(
+            "Configure `GEMINI_API_KEY` in Streamlit Secrets (or enter it in the **AI Health Assistant** page) "
+            "to unlock optional plain-language AI explanations and clinician discussion questions."
+        )
+        safe_page_link("pages/9_AI_Health_Assistant.py", label="💬 Open AI Health Assistant")
 
     render_disclaimer()

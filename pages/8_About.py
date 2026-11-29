@@ -52,7 +52,8 @@ st.markdown(
     <div class="medical-card">
         <h3>Security, Privacy & Free Cloud Hosting Limitations</h3>
         <ul>
-            <li><strong>Zero Paid APIs:</strong> Runs 100% locally or on free Streamlit Community Cloud with no OpenAI keys or paid external APIs.</li>
+            <li><strong>Core ML Runs 100% Free & Offline:</strong> All three ML disease prediction pipelines run locally or on free Streamlit Community Cloud without any paid APIs.</li>
+            <li><strong>Optional Gemini AI Assistant:</strong> Educational chat and plain-language result explanations use <code>GEMINI_API_KEY</code> configured via Streamlit Secrets or session input. Only de-identified clinical values are sent—patient names, IDs, and contact info are stripped.</li>
             <li><strong>Safe Input & Query Handling:</strong> All clinical inputs and Patient IDs are validated before inference; all SQLite operations use parameterized queries.</li>
             <li><strong>Minimal Personal Data:</strong> Avoid entering sensitive national IDs, addresses, or unnecessary protected health information (PHI). Contact fields are masked in directory table views.</li>
             <li><strong>Streamlit Community Cloud Storage Notice:</strong> On free Streamlit Community Cloud hosting, the container filesystem is ephemeral—SQLite records written at runtime may be reset across app restarts, sleep cycles, or redeployments. Never rely on free cloud container storage for permanent patient medical records.</li>

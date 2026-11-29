@@ -132,7 +132,12 @@ Ensure `models/*.pkl`, `models/*.json`, `data/*.csv`, `requirements.txt`, and `a
 1. Go to [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub (free tier, no paid APIs required).
 2. Click **Create app** -> **Yup, I have an app**.
 3. Select your repository, branch (`main`), and set **Main file path** to `app.py`.
-4. Click **Deploy**.
+4. **(Optional — Enable Gemini AI Chat & Insights):** In **App Settings -> Secrets**, add:
+   ```toml
+   GEMINI_API_KEY = "your-gemini-api-key-here"
+   ```
+   *(Never commit API keys to GitHub. Core ML predictions work without an API key.)*
+5. Click **Deploy**.
 
 ### Important Cloud Storage Limitation
 Streamlit Community Cloud runs inside an **ephemeral container filesystem**. Runtime SQLite writes (`database/healthcare.db`) are **not permanently persisted** across container restarts, app sleep cycles, or redeployments. Do not rely on free Streamlit Cloud hosting for permanent clinical or patient record storage.

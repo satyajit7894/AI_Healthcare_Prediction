@@ -199,8 +199,12 @@ if submitted:
                 input_features=inputs,
                 created_at=result["timestamp"],
             )
-            render_prediction_output(result, saved_ok, save_msg)
+            st.session_state["latest_kidney_pred"] = (result, saved_ok, save_msg, inputs)
         except Exception as exc:
             st.error(f"Prediction failed unexpectedly: {exc}")
+
+if "latest_kidney_pred" in st.session_state:
+    res, s_ok, s_msg, inp = st.session_state["latest_kidney_pred"]
+    render_prediction_output(res, s_ok, s_msg, inputs=inp)
 else:
     render_disclaimer()
