@@ -1,0 +1,449 @@
+{
+  "disease_key": "kidney",
+  "disease_label": "Kidney Disease",
+  "dataset_source": "UCI Machine Learning Repository \u2014 Chronic Kidney Disease Dataset (400 records, 24 clinical features). Source mirror: https://raw.githubusercontent.com/Mohamed2821/Chronic-Kidney-Disease-project/main/kidney_disease.csv",
+  "dataset_description": "Blood chemistry, urinalysis, blood cell counts, and comorbidity indicators for 400 patients (250 CKD, 150 non-CKD) collected over roughly 2 months in India.",
+  "limitations": [
+    "Small sample size and class separation: With 400 rows (250 CKD / 150 non-CKD), near-perfect test scores can overstate real-world clinical generalization.",
+    "Substantial missingness: Attributes such as rbc, rc, and wc have 25%-38% missing values handled via training-split imputation.",
+    "Regional & referral bias: Collected from a single clinical setting; eGFR and longitudinal creatinine trajectories are not modeled.",
+    "Educational screening only: Cannot replace nephrology evaluation or standardized staging (KDIGO criteria)."
+  ],
+  "features": {
+    "numeric": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "pcv",
+      "wc",
+      "rc"
+    ],
+    "categorical": [
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ],
+    "target": "classification"
+  },
+  "exploration": {
+    "raw_shape": [
+      400,
+      26
+    ],
+    "cleaned_rows": 400,
+    "feature_count": 24,
+    "class_distribution": {
+      "0": 150,
+      "1": 250
+    },
+    "raw_missing_counts": {
+      "id": 0,
+      "age": 9,
+      "bp": 12,
+      "sg": 47,
+      "al": 46,
+      "su": 49,
+      "rbc": 152,
+      "pc": 65,
+      "pcc": 4,
+      "ba": 4,
+      "bgr": 44,
+      "bu": 19,
+      "sc": 17,
+      "sod": 87,
+      "pot": 88,
+      "hemo": 52,
+      "pcv": 70,
+      "wc": 105,
+      "rc": 130,
+      "htn": 2,
+      "dm": 2,
+      "cad": 2,
+      "appet": 1,
+      "pe": 1,
+      "ane": 1,
+      "classification": 0
+    },
+    "cleaned_missing_counts": {
+      "age": 9,
+      "bp": 12,
+      "sg": 47,
+      "al": 46,
+      "su": 49,
+      "bgr": 44,
+      "bu": 19,
+      "sc": 17,
+      "sod": 87,
+      "pot": 88,
+      "hemo": 52,
+      "pcv": 71,
+      "wc": 106,
+      "rc": 131,
+      "rbc": 152,
+      "pc": 65,
+      "pcc": 4,
+      "ba": 4,
+      "htn": 2,
+      "dm": 2,
+      "cad": 2,
+      "appet": 1,
+      "pe": 1,
+      "ane": 1
+    },
+    "train_rows": 320,
+    "test_rows": 80,
+    "train_medians": {
+      "age": 54.0,
+      "bp": 80.0,
+      "sg": 1.02,
+      "al": 0.0,
+      "su": 0.0,
+      "bgr": 120.5,
+      "bu": 42.0,
+      "sc": 1.2,
+      "sod": 138.0,
+      "pot": 4.3,
+      "hemo": 12.6,
+      "pcv": 40.0,
+      "wc": 8100.0,
+      "rc": 4.8
+    },
+    "train_modes": {
+      "rbc": "normal",
+      "pc": "normal",
+      "pcc": "notpresent",
+      "ba": "notpresent",
+      "htn": "no",
+      "dm": "no",
+      "cad": "no",
+      "appet": "good",
+      "pe": "no",
+      "ane": "no"
+    }
+  },
+  "models": {
+    "Logistic Regression": {
+      "cv_metrics": {
+        "accuracy": 0.9906,
+        "precision": 1.0,
+        "recall": 0.985,
+        "f1_score": 0.9924,
+        "roc_auc": 1.0
+      },
+      "test_metrics": {
+        "accuracy": 0.975,
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1_score": 0.9796,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            2,
+            48
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.02,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.9936
+    },
+    "Random Forest": {
+      "cv_metrics": {
+        "accuracy": 0.9906,
+        "precision": 0.9902,
+        "recall": 0.995,
+        "f1_score": 0.9925,
+        "roc_auc": 0.9992
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.22,
+            0.28,
+            0.32,
+            0.36,
+            0.4,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.9958
+    },
+    "Decision Tree": {
+      "cv_metrics": {
+        "accuracy": 0.9563,
+        "precision": 0.979,
+        "recall": 0.95,
+        "f1_score": 0.9638,
+        "roc_auc": 0.9794
+      },
+      "test_metrics": {
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1_score": 0.9899,
+        "roc_auc": 0.999,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            1,
+            49
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0333,
+            0.0667,
+            0.1333,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.98,
+            0.98,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.9666
+    },
+    "Support Vector Machine": {
+      "cv_metrics": {
+        "accuracy": 0.9969,
+        "precision": 1.0,
+        "recall": 0.995,
+        "f1_score": 0.9975,
+        "roc_auc": 1.0
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.02,
+            0.8,
+            0.84,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.9979
+    }
+  },
+  "selected_model": {
+    "name": "Support Vector Machine",
+    "selection_criterion": "5-fold Stratified CV composite (0.40*ROC-AUC + 0.35*F1 + 0.25*Recall)",
+    "selection_rationale": "Support Vector Machine achieved the highest 5-fold stratified cross-validation composite score (0.9979, weighted 40% ROC-AUC + 35% F1 + 25% Recall) with CV ROC-AUC=1.0000, CV Recall=0.9950, and CV F1=0.9975. On the held-out 20% stratified test split, it achieved ROC-AUC=1.0000, Recall=1.0000, Precision=1.0000, F1=1.0000, and Accuracy=1.0000. Model selection avoids relying solely on accuracy because missing positive clinical cases (false negatives) carries higher screening risk than false positives.",
+    "model_file": "kidney_model.pkl",
+    "feature_importances": [
+      {
+        "feature": "sg",
+        "importance_mean": 0.0275,
+        "importance_std": 0.0105
+      },
+      {
+        "feature": "hemo",
+        "importance_mean": 0.0061,
+        "importance_std": 0.0035
+      },
+      {
+        "feature": "al",
+        "importance_mean": 0.0058,
+        "importance_std": 0.0032
+      },
+      {
+        "feature": "su",
+        "importance_mean": 0.0044,
+        "importance_std": 0.0023
+      },
+      {
+        "feature": "pcv",
+        "importance_mean": 0.0039,
+        "importance_std": 0.0026
+      },
+      {
+        "feature": "pot",
+        "importance_mean": 0.0032,
+        "importance_std": 0.0033
+      },
+      {
+        "feature": "bgr",
+        "importance_mean": 0.0031,
+        "importance_std": 0.0015
+      },
+      {
+        "feature": "bu",
+        "importance_mean": 0.0021,
+        "importance_std": 0.0026
+      },
+      {
+        "feature": "sc",
+        "importance_mean": 0.0012,
+        "importance_std": 0.0016
+      },
+      {
+        "feature": "dm",
+        "importance_mean": 0.0011,
+        "importance_std": 0.0009
+      },
+      {
+        "feature": "htn",
+        "importance_mean": 0.0008,
+        "importance_std": 0.001
+      },
+      {
+        "feature": "pe",
+        "importance_mean": 0.0007,
+        "importance_std": 0.0005
+      },
+      {
+        "feature": "rc",
+        "importance_mean": 0.0004,
+        "importance_std": 0.0007
+      },
+      {
+        "feature": "appet",
+        "importance_mean": 0.0003,
+        "importance_std": 0.0005
+      },
+      {
+        "feature": "sod",
+        "importance_mean": 0.0002,
+        "importance_std": 0.0004
+      },
+      {
+        "feature": "bp",
+        "importance_mean": 0.0001,
+        "importance_std": 0.0002
+      },
+      {
+        "feature": "rbc",
+        "importance_mean": 0.0001,
+        "importance_std": 0.0002
+      },
+      {
+        "feature": "pc",
+        "importance_mean": 0.0001,
+        "importance_std": 0.0002
+      },
+      {
+        "feature": "ane",
+        "importance_mean": 0.0001,
+        "importance_std": 0.0002
+      },
+      {
+        "feature": "age",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "wc",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "pcc",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "ba",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "cad",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# SQLite runtime database & local data artifacts
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+*.db
+
+# Streamlit secrets & local caches
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+.pytest_cache/

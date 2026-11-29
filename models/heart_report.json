@@ -1,0 +1,543 @@
+{
+  "disease_key": "heart",
+  "disease_label": "Heart Disease",
+  "dataset_source": "Combined UCI Heart Disease / Heart Failure Prediction Dataset (918 records across Cleveland, Hungarian, Switzerland, Long Beach VA, and Statlog cohorts). Source mirror: https://raw.githubusercontent.com/benbobyabraham/heart_failure_prediction_dataset_kaggle/main/heart.csv",
+  "dataset_description": "11 clinical and exercise-ECG attributes (Age, Sex, ChestPainType, RestingBP, Cholesterol, FastingBS, RestingECG, MaxHR, ExerciseAngina, Oldpeak, ST_Slope) predicting HeartDisease (0/1).",
+  "limitations": [
+    "Missing cholesterol records: 172 records in the source dataset have Cholesterol=0 (mostly from the Switzerland cohort), converted to NaN and imputed with training medians.",
+    "Cohort heterogeneity: Combining five hospital cohorts introduces site-specific measurement and referral biases.",
+    "Static snapshot: Does not include lifestyle factors (smoking, diet, medication adherence) or longitudinal ECG trends.",
+    "Educational screening only: Model-estimated risk is not a substitute for cardiology evaluation or diagnostic testing."
+  ],
+  "features": {
+    "numeric": [
+      "Age",
+      "RestingBP",
+      "Cholesterol",
+      "FastingBS",
+      "MaxHR",
+      "Oldpeak"
+    ],
+    "categorical": [
+      "Sex",
+      "ChestPainType",
+      "RestingECG",
+      "ExerciseAngina",
+      "ST_Slope"
+    ],
+    "target": "HeartDisease"
+  },
+  "exploration": {
+    "raw_shape": [
+      918,
+      12
+    ],
+    "cleaned_rows": 918,
+    "feature_count": 11,
+    "class_distribution": {
+      "0": 410,
+      "1": 508
+    },
+    "raw_missing_counts": {
+      "Age": 0,
+      "Sex": 0,
+      "ChestPainType": 0,
+      "RestingBP": 0,
+      "Cholesterol": 0,
+      "FastingBS": 0,
+      "RestingECG": 0,
+      "MaxHR": 0,
+      "ExerciseAngina": 0,
+      "Oldpeak": 0,
+      "ST_Slope": 0,
+      "HeartDisease": 0
+    },
+    "cleaned_missing_counts": {
+      "Age": 0,
+      "RestingBP": 1,
+      "Cholesterol": 172,
+      "FastingBS": 0,
+      "MaxHR": 0,
+      "Oldpeak": 0,
+      "Sex": 0,
+      "ChestPainType": 0,
+      "RestingECG": 0,
+      "ExerciseAngina": 0,
+      "ST_Slope": 0
+    },
+    "train_rows": 734,
+    "test_rows": 184,
+    "train_medians": {
+      "Age": 55.0,
+      "RestingBP": 130.0,
+      "Cholesterol": 238.0,
+      "FastingBS": 0.0,
+      "MaxHR": 138.0,
+      "Oldpeak": 0.5
+    },
+    "train_modes": {
+      "Sex": "M",
+      "ChestPainType": "ASY",
+      "RestingECG": "Normal",
+      "ExerciseAngina": "N",
+      "ST_Slope": "Flat"
+    }
+  },
+  "models": {
+    "Logistic Regression": {
+      "cv_metrics": {
+        "accuracy": 0.8365,
+        "precision": 0.8603,
+        "recall": 0.8448,
+        "f1_score": 0.8516,
+        "roc_auc": 0.922
+      },
+      "test_metrics": {
+        "accuracy": 0.8804,
+        "precision": 0.9,
+        "recall": 0.8824,
+        "f1_score": 0.8911,
+        "roc_auc": 0.9322,
+        "confusion_matrix": [
+          [
+            72,
+            10
+          ],
+          [
+            12,
+            90
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0122,
+            0.0122,
+            0.0244,
+            0.0244,
+            0.0366,
+            0.0366,
+            0.0488,
+            0.0488,
+            0.061,
+            0.061,
+            0.0854,
+            0.0854,
+            0.0976,
+            0.0976,
+            0.1098,
+            0.1098,
+            0.122,
+            0.122,
+            0.1463,
+            0.1463,
+            0.1585,
+            0.1585,
+            0.3415,
+            0.3415,
+            0.4268,
+            0.4268,
+            0.5488,
+            0.5488,
+            0.6463,
+            0.6463,
+            0.7683,
+            0.7683,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0098,
+            0.2451,
+            0.2451,
+            0.3922,
+            0.3922,
+            0.5294,
+            0.5294,
+            0.6275,
+            0.6275,
+            0.6961,
+            0.6961,
+            0.7941,
+            0.7941,
+            0.8137,
+            0.8137,
+            0.8235,
+            0.8235,
+            0.8529,
+            0.8529,
+            0.9118,
+            0.9118,
+            0.9216,
+            0.9216,
+            0.9412,
+            0.9412,
+            0.951,
+            0.951,
+            0.9608,
+            0.9608,
+            0.9804,
+            0.9804,
+            0.9902,
+            0.9902,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.8781
+    },
+    "Random Forest": {
+      "cv_metrics": {
+        "accuracy": 0.8597,
+        "precision": 0.8759,
+        "recall": 0.8745,
+        "f1_score": 0.8734,
+        "roc_auc": 0.9314
+      },
+      "test_metrics": {
+        "accuracy": 0.8804,
+        "precision": 0.8922,
+        "recall": 0.8922,
+        "f1_score": 0.8922,
+        "roc_auc": 0.9307,
+        "confusion_matrix": [
+          [
+            71,
+            11
+          ],
+          [
+            11,
+            91
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0122,
+            0.0122,
+            0.0244,
+            0.0244,
+            0.0366,
+            0.0366,
+            0.061,
+            0.061,
+            0.0732,
+            0.0732,
+            0.0854,
+            0.0854,
+            0.0976,
+            0.0976,
+            0.1341,
+            0.1341,
+            0.1463,
+            0.1463,
+            0.1585,
+            0.1585,
+            0.2683,
+            0.2683,
+            0.3902,
+            0.3902,
+            0.4024,
+            0.4024,
+            0.4878,
+            0.4878,
+            0.5122,
+            0.5122,
+            0.7195,
+            0.7195,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0098,
+            0.1471,
+            0.1471,
+            0.2843,
+            0.2843,
+            0.3824,
+            0.3824,
+            0.6275,
+            0.6275,
+            0.6569,
+            0.6569,
+            0.8137,
+            0.8137,
+            0.8235,
+            0.8235,
+            0.8627,
+            0.8627,
+            0.9118,
+            0.9118,
+            0.9216,
+            0.9216,
+            0.9412,
+            0.9412,
+            0.951,
+            0.951,
+            0.9608,
+            0.9608,
+            0.9706,
+            0.9706,
+            0.9804,
+            0.9804,
+            0.9902,
+            0.9902,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.8969
+    },
+    "Decision Tree": {
+      "cv_metrics": {
+        "accuracy": 0.8025,
+        "precision": 0.8442,
+        "recall": 0.7957,
+        "f1_score": 0.8164,
+        "roc_auc": 0.8718
+      },
+      "test_metrics": {
+        "accuracy": 0.7772,
+        "precision": 0.828,
+        "recall": 0.7549,
+        "f1_score": 0.7897,
+        "roc_auc": 0.8519,
+        "confusion_matrix": [
+          [
+            66,
+            16
+          ],
+          [
+            25,
+            77
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0244,
+            0.0732,
+            0.0976,
+            0.0976,
+            0.122,
+            0.1341,
+            0.1463,
+            0.1463,
+            0.1463,
+            0.1463,
+            0.1951,
+            0.2073,
+            0.2195,
+            0.2317,
+            0.2439,
+            0.2561,
+            0.3415,
+            0.3659,
+            0.378,
+            0.4146,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0882,
+            0.4314,
+            0.5392,
+            0.6667,
+            0.6765,
+            0.6961,
+            0.6961,
+            0.7255,
+            0.7451,
+            0.7549,
+            0.7549,
+            0.7549,
+            0.7647,
+            0.7647,
+            0.8235,
+            0.8431,
+            0.9216,
+            0.9314,
+            0.9314,
+            0.9314,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.8334
+    },
+    "Support Vector Machine": {
+      "cv_metrics": {
+        "accuracy": 0.8556,
+        "precision": 0.8545,
+        "recall": 0.8966,
+        "f1_score": 0.8738,
+        "roc_auc": 0.917
+      },
+      "test_metrics": {
+        "accuracy": 0.875,
+        "precision": 0.8692,
+        "recall": 0.9118,
+        "f1_score": 0.89,
+        "roc_auc": 0.9399,
+        "confusion_matrix": [
+          [
+            68,
+            14
+          ],
+          [
+            9,
+            93
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0122,
+            0.0122,
+            0.0244,
+            0.0244,
+            0.0366,
+            0.0366,
+            0.0488,
+            0.0488,
+            0.061,
+            0.061,
+            0.0732,
+            0.0732,
+            0.0976,
+            0.0976,
+            0.122,
+            0.122,
+            0.1463,
+            0.1463,
+            0.1829,
+            0.1829,
+            0.1951,
+            0.1951,
+            0.2439,
+            0.2439,
+            0.2927,
+            0.2927,
+            0.3171,
+            0.3171,
+            0.6829,
+            0.6829,
+            0.8293,
+            0.8293,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0098,
+            0.1078,
+            0.1078,
+            0.3725,
+            0.3725,
+            0.598,
+            0.598,
+            0.7549,
+            0.7549,
+            0.7647,
+            0.7647,
+            0.8333,
+            0.8333,
+            0.8431,
+            0.8431,
+            0.8529,
+            0.8529,
+            0.8725,
+            0.8725,
+            0.9118,
+            0.9118,
+            0.9216,
+            0.9216,
+            0.9412,
+            0.9412,
+            0.9608,
+            0.9608,
+            0.9706,
+            0.9706,
+            0.9804,
+            0.9804,
+            0.9902,
+            0.9902,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.8968
+    }
+  },
+  "selected_model": {
+    "name": "Random Forest",
+    "selection_criterion": "5-fold Stratified CV composite (0.40*ROC-AUC + 0.35*F1 + 0.25*Recall)",
+    "selection_rationale": "Random Forest achieved the highest 5-fold stratified cross-validation composite score (0.8969, weighted 40% ROC-AUC + 35% F1 + 25% Recall) with CV ROC-AUC=0.9314, CV Recall=0.8745, and CV F1=0.8734. On the held-out 20% stratified test split, it achieved ROC-AUC=0.9307, Recall=0.8922, Precision=0.8922, F1=0.8922, and Accuracy=0.8804. Model selection avoids relying solely on accuracy because missing positive clinical cases (false negatives) carries higher screening risk than false positives.",
+    "model_file": "heart_model.pkl",
+    "feature_importances": [
+      {
+        "feature": "ST_Slope",
+        "importance_mean": 0.1173,
+        "importance_std": 0.021
+      },
+      {
+        "feature": "ChestPainType",
+        "importance_mean": 0.0256,
+        "importance_std": 0.0095
+      },
+      {
+        "feature": "Sex",
+        "importance_mean": 0.0244,
+        "importance_std": 0.0064
+      },
+      {
+        "feature": "ExerciseAngina",
+        "importance_mean": 0.0141,
+        "importance_std": 0.0039
+      },
+      {
+        "feature": "Oldpeak",
+        "importance_mean": 0.0122,
+        "importance_std": 0.0057
+      },
+      {
+        "feature": "RestingBP",
+        "importance_mean": 0.0086,
+        "importance_std": 0.0023
+      },
+      {
+        "feature": "FastingBS",
+        "importance_mean": 0.0078,
+        "importance_std": 0.0026
+      },
+      {
+        "feature": "Cholesterol",
+        "importance_mean": 0.0047,
+        "importance_std": 0.0019
+      },
+      {
+        "feature": "MaxHR",
+        "importance_mean": 0.0039,
+        "importance_std": 0.004
+      },
+      {
+        "feature": "RestingECG",
+        "importance_mean": 0.0038,
+        "importance_std": 0.0016
+      },
+      {
+        "feature": "Age",
+        "importance_mean": 0.0007,
+        "importance_std": 0.002
+      }
+    ]
+  }
+}
