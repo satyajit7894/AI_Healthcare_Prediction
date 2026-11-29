@@ -332,7 +332,7 @@ def get_dashboard_stats(db_path: Optional[Path] = None) -> Dict[str, Any]:
         ).fetchall()
 
     by_disease: Dict[str, Dict[str, Any]] = {}
-    for disease in ("Diabetes", "Heart Disease", "Kidney Disease"):
+    for disease in ("Diabetes", "Heart Disease", "Kidney Disease", "Cold & Fever"):
         by_disease[disease] = {
             "total": 0,
             "high_risk": 0,

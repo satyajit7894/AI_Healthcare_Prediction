@@ -26,6 +26,7 @@ DISEASE_COLOR_MAP = {
     "Diabetes": "#1D6FA5",
     "Heart Disease": "#0B2545",
     "Kidney Disease": "#0D9488",
+    "Cold & Fever": "#6366F1",
 }
 
 

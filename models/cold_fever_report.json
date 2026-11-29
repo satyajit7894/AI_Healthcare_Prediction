@@ -1,0 +1,553 @@
+{
+  "disease_key": "cold_fever",
+  "disease_label": "Cold & Fever",
+  "dataset_source": "Disease Prediction from Symptoms Dataset (4,920 records, 16 respiratory/febrile symptom indicators). Source mirror: https://raw.githubusercontent.com/anujdutt9/Disease-Prediction-from-Symptoms/master/dataset/training_data.csv",
+  "dataset_description": "Binary symptom indicators (sneezing, chills, fatigue, cough, high/mild fever, headache, malaise, phlegm, throat irritation, sinus pressure, runny nose, congestion, muscle pain, loss of smell, breathlessness) mapped to Cold & Febrile Respiratory/Infectious illness risk (Common Cold, Pneumonia, Bronchial Asthma, Allergy, Dengue, Malaria, Typhoid, Tuberculosis vs. non-cold/non-febrile conditions).",
+  "limitations": [
+    "Binary symptom representation: Symptoms are recorded as present (1) or absent (0) without fever temperature (\u00b0C/\u00b0F) or symptom duration.",
+    "Template repetition: The benchmark Disease-Symptom dataset contains repeated symptom-profile rows across 41 conditions, which can yield high CV/test scores that exceed noisy real-world clinical intake.",
+    "Broad febrile grouping: High fever overlaps across viral respiratory infections and non-respiratory febrile illnesses; clinical exam and lab testing are essential.",
+    "Educational screening only: Model-estimated risk cannot diagnose infections or prescribe antipyretics/antibiotics."
+  ],
+  "features": {
+    "numeric": [
+      "continuous_sneezing",
+      "chills",
+      "fatigue",
+      "cough",
+      "high_fever",
+      "mild_fever",
+      "headache",
+      "malaise",
+      "phlegm",
+      "throat_irritation",
+      "sinus_pressure",
+      "runny_nose",
+      "congestion",
+      "muscle_pain",
+      "loss_of_smell",
+      "breathlessness"
+    ],
+    "categorical": [],
+    "target": "ColdFeverRisk"
+  },
+  "exploration": {
+    "raw_shape": [
+      4920,
+      18
+    ],
+    "cleaned_rows": 4920,
+    "feature_count": 16,
+    "class_distribution": {
+      "0": 3960,
+      "1": 960
+    },
+    "raw_missing_counts": {
+      "continuous_sneezing": 0,
+      "chills": 0,
+      "fatigue": 0,
+      "cough": 0,
+      "high_fever": 0,
+      "mild_fever": 0,
+      "headache": 0,
+      "malaise": 0,
+      "phlegm": 0,
+      "throat_irritation": 0,
+      "sinus_pressure": 0,
+      "runny_nose": 0,
+      "congestion": 0,
+      "muscle_pain": 0,
+      "loss_of_smell": 0,
+      "breathlessness": 0,
+      "prognosis": 0,
+      "ColdFeverRisk": 0
+    },
+    "cleaned_missing_counts": {
+      "continuous_sneezing": 0,
+      "chills": 0,
+      "fatigue": 0,
+      "cough": 0,
+      "high_fever": 0,
+      "mild_fever": 0,
+      "headache": 0,
+      "malaise": 0,
+      "phlegm": 0,
+      "throat_irritation": 0,
+      "sinus_pressure": 0,
+      "runny_nose": 0,
+      "congestion": 0,
+      "muscle_pain": 0,
+      "loss_of_smell": 0,
+      "breathlessness": 0
+    },
+    "train_rows": 3936,
+    "test_rows": 984,
+    "train_medians": {
+      "continuous_sneezing": 0.0,
+      "chills": 0.0,
+      "fatigue": 0.0,
+      "cough": 0.0,
+      "high_fever": 0.0,
+      "mild_fever": 0.0,
+      "headache": 0.0,
+      "malaise": 0.0,
+      "phlegm": 0.0,
+      "throat_irritation": 0.0,
+      "sinus_pressure": 0.0,
+      "runny_nose": 0.0,
+      "congestion": 0.0,
+      "muscle_pain": 0.0,
+      "loss_of_smell": 0.0,
+      "breathlessness": 0.0
+    },
+    "train_modes": {}
+  },
+  "models": {
+    "Logistic Regression": {
+      "cv_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            792,
+            0
+          ],
+          [
+            0,
+            192
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0265,
+            0.0783,
+            0.1073,
+            0.1578,
+            0.1869,
+            0.2134,
+            0.2412,
+            0.2437,
+            0.4255,
+            0.5253,
+            0.5593,
+            0.9962,
+            0.9987,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0573,
+            0.0625,
+            0.1458,
+            0.151,
+            0.1667,
+            0.2656,
+            0.3958,
+            0.5156,
+            0.6302,
+            0.6354,
+            0.6458,
+            0.6719,
+            0.6823,
+            0.8073,
+            0.8281,
+            0.8906,
+            0.901,
+            0.9167,
+            0.9271,
+            0.9896,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 1.0
+    },
+    "Random Forest": {
+      "cv_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            792,
+            0
+          ],
+          [
+            0,
+            192
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0025,
+            0.0543,
+            0.0568,
+            0.0833,
+            0.1338,
+            0.1351,
+            0.1692,
+            0.6061,
+            0.6338,
+            0.8157,
+            0.8447,
+            0.8712,
+            0.971,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.3698,
+            0.5,
+            0.5104,
+            0.5208,
+            0.5365,
+            0.651,
+            0.6615,
+            0.6719,
+            0.6823,
+            0.8073,
+            0.8125,
+            0.875,
+            0.8802,
+            0.8958,
+            0.901,
+            0.9115,
+            0.9167,
+            0.9583,
+            0.9792,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 1.0
+    },
+    "Decision Tree": {
+      "cv_metrics": {
+        "accuracy": 0.9959,
+        "precision": 1.0,
+        "recall": 0.9792,
+        "f1_score": 0.9894,
+        "roc_auc": 0.9976
+      },
+      "test_metrics": {
+        "accuracy": 0.9959,
+        "precision": 1.0,
+        "recall": 0.9792,
+        "f1_score": 0.9895,
+        "roc_auc": 0.9997,
+        "confusion_matrix": [
+          [
+            792,
+            0
+          ],
+          [
+            4,
+            188
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0265,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.9792,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 0.9901
+    },
+    "Support Vector Machine": {
+      "cv_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0
+      },
+      "test_metrics": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": [
+          [
+            792,
+            0
+          ],
+          [
+            0,
+            192
+          ]
+        ],
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.029,
+            0.0808,
+            0.0833,
+            0.1111,
+            0.1376,
+            0.1881,
+            0.1907,
+            0.2904,
+            0.3194,
+            0.3535,
+            0.3548,
+            0.3813,
+            0.5631,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0625,
+            0.1927,
+            0.3073,
+            0.3177,
+            0.3229,
+            0.4427,
+            0.4531,
+            0.5365,
+            0.6354,
+            0.6406,
+            0.651,
+            0.7031,
+            0.7083,
+            0.8333,
+            0.8385,
+            0.8698,
+            0.901,
+            0.9062,
+            0.9271,
+            0.9375,
+            0.9479,
+            0.9583,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "selection_score": 1.0
+    }
+  },
+  "selected_model": {
+    "name": "Logistic Regression",
+    "selection_criterion": "5-fold Stratified CV composite (0.40*ROC-AUC + 0.35*F1 + 0.25*Recall)",
+    "selection_rationale": "Logistic Regression achieved the highest 5-fold stratified cross-validation composite score (1.0000, weighted 40% ROC-AUC + 35% F1 + 25% Recall) with CV ROC-AUC=1.0000, CV Recall=1.0000, and CV F1=1.0000. On the held-out 20% stratified test split, it achieved ROC-AUC=1.0000, Recall=1.0000, Precision=1.0000, F1=1.0000, and Accuracy=1.0000. Model selection avoids relying solely on accuracy because missing positive clinical cases (false negatives) carries higher screening risk than false positives.",
+    "model_file": "cold_fever_model.pkl",
+    "feature_importances": [
+      {
+        "feature": "chills",
+        "importance_mean": 0.0812,
+        "importance_std": 0.0037
+      },
+      {
+        "feature": "continuous_sneezing",
+        "importance_mean": 0.0217,
+        "importance_std": 0.0031
+      },
+      {
+        "feature": "breathlessness",
+        "importance_mean": 0.0028,
+        "importance_std": 0.0004
+      },
+      {
+        "feature": "cough",
+        "importance_mean": 0.0012,
+        "importance_std": 0.0002
+      },
+      {
+        "feature": "muscle_pain",
+        "importance_mean": 0.0008,
+        "importance_std": 0.0002
+      },
+      {
+        "feature": "high_fever",
+        "importance_mean": 0.0004,
+        "importance_std": 0.0001
+      },
+      {
+        "feature": "fatigue",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "mild_fever",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "headache",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "malaise",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "phlegm",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "throat_irritation",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "sinus_pressure",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "runny_nose",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "congestion",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      },
+      {
+        "feature": "loss_of_smell",
+        "importance_mean": 0.0,
+        "importance_std": 0.0
+      }
+    ]
+  }
+}

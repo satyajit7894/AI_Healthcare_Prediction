@@ -45,6 +45,24 @@ CLINICAL_RANGES: Dict[str, Dict[str, Tuple[str, float, float, bool]]] = {
         "wc": ("White Blood Cell Count (cells/cumm)", 1500.0, 35000.0, True),
         "rc": ("Red Blood Cell Count (millions/cmm)", 1.5, 9.0, True),
     },
+    "cold_fever": {
+        "continuous_sneezing": ("Continuous Sneezing", 0, 1, False),
+        "chills": ("Chills", 0, 1, False),
+        "fatigue": ("Fatigue", 0, 1, False),
+        "cough": ("Cough", 0, 1, False),
+        "high_fever": ("High Fever", 0, 1, False),
+        "mild_fever": ("Mild Fever", 0, 1, False),
+        "headache": ("Headache", 0, 1, False),
+        "malaise": ("Malaise", 0, 1, False),
+        "phlegm": ("Phlegm", 0, 1, False),
+        "throat_irritation": ("Throat Irritation", 0, 1, False),
+        "sinus_pressure": ("Sinus Pressure", 0, 1, False),
+        "runny_nose": ("Runny Nose", 0, 1, False),
+        "congestion": ("Congestion", 0, 1, False),
+        "muscle_pain": ("Muscle Pain", 0, 1, False),
+        "loss_of_smell": ("Loss of Smell", 0, 1, False),
+        "breathlessness": ("Breathlessness", 0, 1, False),
+    },
 }
 
 CATEGORICAL_ALLOWED: Dict[str, Dict[str, List[str]]] = {

@@ -1,4 +1,4 @@
-/* Custom Healthcare Dashboard Theme — White, Light Blue & Navy */
+/* Custom Production Healthcare Theme — White, Light Blue & Navy */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -12,26 +12,78 @@ html, body, [class*="css"] {
     color: #0F172A;
 }
 
-/* Navy Blue Sidebar Navigation */
+/* Hide Streamlit's default raw-filename sidebar menu */
+[data-testid="stSidebarNav"] {
+    display: none !important;
+}
+
+/* Navy Blue Production Sidebar */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0B2545 0%, #13315C 100%);
-    border-right: 1px solid #1E3A5F;
+    background: linear-gradient(180deg, #071930 0%, #0B2545 55%, #12335B 100%);
+    border-right: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+section[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1rem;
 }
 
 section[data-testid="stSidebar"] * {
     color: #E2E8F0 !important;
 }
 
-section[data-testid="stSidebar"] a:hover {
-    background-color: rgba(90, 178, 255, 0.16) !important;
-    border-radius: 8px;
+/* Sidebar Brand Card */
+.sidebar-brand {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(125, 211, 252, 0.18);
+    border-radius: 14px;
+    padding: 0.85rem 0.95rem;
+    margin-bottom: 0.9rem;
 }
 
-section[data-testid="stSidebar"] [aria-current="page"] {
-    background-color: rgba(29, 111, 165, 0.45) !important;
-    border-left: 3px solid #5AB2FF;
-    border-radius: 8px;
+.sidebar-brand-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    letter-spacing: -0.01em;
+}
+
+.sidebar-brand-sub {
+    font-size: 0.76rem;
+    color: #93C5FD !important;
+    margin-top: 0.18rem;
+}
+
+/* Sidebar Section Headers */
+.nav-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #7DD3FC !important;
+    margin: 0.85rem 0 0.25rem 0.35rem;
+    opacity: 0.92;
+}
+
+/* Sidebar Page Links */
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {
+    padding: 0.45rem 0.7rem !important;
+    border-radius: 10px !important;
+    margin-bottom: 0.16rem !important;
+    transition: all 0.16s ease-in-out !important;
+    border: 1px solid transparent !important;
+}
+
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover {
+    background: rgba(90, 178, 255, 0.15) !important;
+    border-color: rgba(125, 211, 252, 0.22) !important;
+    transform: translateX(2px);
+}
+
+section[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"][aria-current="page"] {
+    background: linear-gradient(90deg, rgba(29, 111, 165, 0.65) 0%, rgba(56, 189, 248, 0.25) 100%) !important;
+    border-left: 3px solid #38BDF8 !important;
     font-weight: 600 !important;
+    color: #FFFFFF !important;
 }
 
 /* Hero Banner */
@@ -64,7 +116,7 @@ section[data-testid="stSidebar"] [aria-current="page"] {
     border: 1px solid #DBEAFE;
     border-top: 4px solid #1D6FA5;
     border-radius: 14px;
-    padding: 1.1rem 1.25rem;
+    padding: 1.05rem 1.15rem;
     box-shadow: 0 4px 14px rgba(15, 44, 89, 0.06);
     margin-bottom: 0.75rem;
 }
@@ -72,27 +124,28 @@ section[data-testid="stSidebar"] [aria-current="page"] {
 .kpi-card.navy { border-top-color: #0B2545; }
 .kpi-card.teal { border-top-color: #0D9488; }
 .kpi-card.amber { border-top-color: #D97706; }
+.kpi-card.indigo { border-top-color: #4F46E5; }
 
 .kpi-label {
-    font-size: 0.80rem;
+    font-size: 0.78rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #64748B;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.32rem;
 }
 
 .kpi-value {
-    font-size: 1.75rem;
+    font-size: 1.65rem;
     font-weight: 700;
     color: #0B2545;
     line-height: 1.15;
 }
 
 .kpi-sub {
-    font-size: 0.82rem;
+    font-size: 0.80rem;
     color: #475569;
-    margin-top: 0.3rem;
+    margin-top: 0.28rem;
 }
 
 /* Info / Content Cards */
@@ -145,7 +198,7 @@ section[data-testid="stSidebar"] [aria-current="page"] {
     margin-top: 0.9rem;
 }
 
-/* Buttons */
+/* Primary Buttons */
 div.stButton > button[kind="primary"],
 div.stFormSubmitButton > button {
     background: linear-gradient(135deg, #0B2545 0%, #1D6FA5 100%) !important;
@@ -160,4 +213,43 @@ div.stFormSubmitButton > button {
 div.stButton > button[kind="primary"]:hover,
 div.stFormSubmitButton > button:hover {
     filter: brightness(1.06);
+}
+
+/* Floating Bottom-Right Corner AI Chatbot */
+.st-key-floating_ai_corner {
+    position: fixed !important;
+    bottom: 22px !important;
+    right: 24px !important;
+    width: auto !important;
+    z-index: 99999 !important;
+}
+
+.st-key-floating_ai_corner [data-testid="stPopover"] > button {
+    background: linear-gradient(135deg, #0B2545 0%, #1D6FA5 100%) !important;
+    color: #FFFFFF !important;
+    border: 2px solid #BAE6FD !important;
+    border-radius: 999px !important;
+    padding: 0.65rem 1.2rem !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    box-shadow: 0 12px 28px rgba(11, 37, 69, 0.30) !important;
+    transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+}
+
+.st-key-floating_ai_corner [data-testid="stPopover"] > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(11, 37, 69, 0.38) !important;
+}
+
+.st-key-floating_ai_corner [data-testid="stPopover"] > button p,
+.st-key-floating_ai_corner [data-testid="stPopover"] > button svg {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+}
+
+[data-testid="stPopoverBody"] {
+    width: min(390px, 92vw) !important;
+    border-radius: 16px !important;
+    border: 1px solid #BFDBFE !important;
+    box-shadow: 0 18px 40px rgba(11, 37, 69, 0.22) !important;
 }

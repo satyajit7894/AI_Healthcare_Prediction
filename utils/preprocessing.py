@@ -74,6 +74,27 @@ KIDNEY_CATEGORICAL_FEATURES: List[str] = [
 ]
 KIDNEY_TARGET: str = "classification"
 
+COLD_FEVER_NUMERIC_FEATURES: List[str] = [
+    "continuous_sneezing",
+    "chills",
+    "fatigue",
+    "cough",
+    "high_fever",
+    "mild_fever",
+    "headache",
+    "malaise",
+    "phlegm",
+    "throat_irritation",
+    "sinus_pressure",
+    "runny_nose",
+    "congestion",
+    "muscle_pain",
+    "loss_of_smell",
+    "breathlessness",
+]
+COLD_FEVER_CATEGORICAL_FEATURES: List[str] = []
+COLD_FEVER_TARGET: str = "ColdFeverRisk"
+
 FEATURE_DISPLAY_NAMES = {
     # Diabetes
     "Pregnancies": "Pregnancies (count)",
@@ -120,6 +141,23 @@ FEATURE_DISPLAY_NAMES = {
     "appet": "Appetite",
     "pe": "Pedal Edema",
     "ane": "Anemia",
+    # Cold & Fever
+    "continuous_sneezing": "Continuous Sneezing",
+    "chills": "Chills",
+    "fatigue": "Fatigue / Weakness",
+    "cough": "Cough",
+    "high_fever": "High Fever",
+    "mild_fever": "Mild Fever",
+    "headache": "Headache",
+    "malaise": "General Malaise",
+    "phlegm": "Phlegm / Sputum",
+    "throat_irritation": "Throat Irritation / Sore Throat",
+    "sinus_pressure": "Sinus Pressure",
+    "runny_nose": "Runny Nose",
+    "congestion": "Nasal / Chest Congestion",
+    "muscle_pain": "Muscle / Body Pain",
+    "loss_of_smell": "Loss of Smell",
+    "breathlessness": "Shortness of Breath",
 }
 
 
@@ -197,6 +235,17 @@ def clean_kidney_df(df: pd.DataFrame) -> pd.DataFrame:
     return cleaned
 
 
+def clean_cold_fever_df(df: pd.DataFrame) -> pd.DataFrame:
+    """Clean Cold & Fever symptom dataset and enforce binary numeric symptom indicators."""
+    cleaned = df.copy()
+    if "prognosis" in cleaned.columns:
+        cleaned["prognosis"] = cleaned["prognosis"].astype(str).str.strip()
+    for col in COLD_FEVER_NUMERIC_FEATURES + [COLD_FEVER_TARGET]:
+        if col in cleaned.columns:
+            cleaned[col] = pd.to_numeric(cleaned[col], errors="coerce")
+    return cleaned
+
+
 # ---------------------------------------------------------------------------
 # Scikit-learn preprocessing pipeline builder
 # ---------------------------------------------------------------------------
@@ -238,4 +287,6 @@ def get_disease_schema(disease_key: str) -> Tuple[List[str], List[str], str]:
         return HEART_NUMERIC_FEATURES, HEART_CATEGORICAL_FEATURES, HEART_TARGET
     if key == "kidney":
         return KIDNEY_NUMERIC_FEATURES, KIDNEY_CATEGORICAL_FEATURES, KIDNEY_TARGET
+    if key == "cold_fever":
+        return COLD_FEVER_NUMERIC_FEATURES, COLD_FEVER_CATEGORICAL_FEATURES, COLD_FEVER_TARGET
     raise ValueError(f"Unsupported disease key: {disease_key}")
